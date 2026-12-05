@@ -1,0 +1,14 @@
+{
+  "aplikacija": "bshms",
+  "platforma": "windows",
+  "verzija": "0.1.37",
+  "build": 37,
+  "fajl": "BSHMS-windows-0.1.37.zip",
+  "velicina": 14135102,
+  "sha256": "6dadc69122fb5395d06cf7b61c8dfda8cad1c543eb59b76e6090ea816116cfc0",
+  "objavljeno": "2026-12-05T15:05:08",
+  "beleske": "",
+  "potpis": "zXW6Jh1czbKSSWOWhcCVbgasEXaIkr1y3usUHJO5sMf5t3fa7KomML4wM+tZ5Nj9scK9F0MAc/IBBCt+Anh8DA==",
+  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-windows-0.1.37.zip",
+  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-instalacija-windows-0.1.37.zip"
+}

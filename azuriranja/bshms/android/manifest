@@ -1,0 +1,14 @@
+{
+  "aplikacija": "bshms",
+  "platforma": "android",
+  "verzija": "0.1.37",
+  "build": 37,
+  "fajl": "BSHMS-android-0.1.37.apk",
+  "velicina": 61690387,
+  "sha256": "d40700e2caba4d270f75a801b02bb57767971f4e65f9484c8501cf3061cdfec9",
+  "objavljeno": "2026-12-05T15:11:04",
+  "beleske": "",
+  "potpis": "rh40nU09wC9QCi6sEbatpSFvXi2ayoH1FKrQ1WJCoL8SW1Bv9VTSsu5mUU7V/r7xkURCaCfxToXtGs1hYMTfBQ==",
+  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-android-0.1.37.apk",
+  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-android-0.1.37.zip"
+}

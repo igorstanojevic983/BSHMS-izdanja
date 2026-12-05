@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS HMS – preuzimanje</title>
+<style>
+  :root { --kobalt:#2a56c8; --kobalt-svetlo:#4f7df3; --pozadina:#f4f6fc; --kartica:#fff; --tekst:#1b2233; --tekst2:#5b6479; --linija:#e3e7f2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --pozadina:#0f1320; --kartica:#181d2e; --tekst:#e9ecf6; --tekst2:#9aa3ba; --linija:#272e45; --kobalt:#4f7df3; --kobalt-svetlo:#7a9cf7; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--pozadina); color:var(--tekst); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .podnaslov { color:var(--tekst2); margin:0 0 28px; }
+  .kartice { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .kartica { background:var(--kartica); border:1px solid var(--linija); border-radius:20px; padding:20px; }
+  .kartica h2 { margin:0 0 4px; font-size:20px; }
+  .meta { color:var(--tekst2); font-size:14px; min-height:21px; }
+  .beleske { margin:10px 0 0; font-size:14px; white-space:pre-line; }
+  a.dugme { display:block; margin-top:16px; text-align:center; padding:12px 16px; border-radius:14px; background:var(--kobalt); color:#fff; font-weight:600; text-decoration:none; }
+  a.dugme:focus-visible { outline:3px solid var(--kobalt-svetlo); outline-offset:2px; }
+  a.dugme[aria-disabled="true"] { background:var(--linija); color:var(--tekst2); pointer-events:none; }
+  h3 { margin:32px 0 8px; font-size:18px; }
+  ol { margin:0; padding-left:22px; } li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BS HMS</h1>
+  <p class="podnaslov">Hotelska aplikacija za Windows i Android. Izaberite svoj uređaj.</p>
+  <div class="kartice">
+    <section class="kartica" id="windows">
+      <h2>Windows</h2>
+      <div class="meta" data-meta>Učitavanje…</div>
+      <div class="beleske" data-beleske></div>
+      <a class="dugme" data-dugme aria-disabled="true" href="#">Preuzmi za Windows</a>
+    </section>
+    <section class="kartica" id="android">
+      <h2>Android</h2>
+      <div class="meta" data-meta>Učitavanje…</div>
+      <div class="beleske" data-beleske></div>
+      <a class="dugme" data-dugme aria-disabled="true" href="#">Preuzmi za Android</a>
+    </section>
+  </div>
+
+  <h3>Instalacija na Windows</h3>
+  <ol>
+    <li>Preuzmite zip i raspakujte ga.</li>
+    <li>Pokrenite fajl BSHMS-instalacija iz raspakovanog foldera.</li>
+    <li>Ako Windows prikaže plavo upozorenje, izaberite „Dodatne informacije“, pa „Ipak pokreni“.</li>
+  </ol>
+
+  <h3>Instalacija na Android</h3>
+  <ol>
+    <li>Preuzmite zip i raspakujte ga u aplikaciji „Moje datoteke“.</li>
+    <li>Na Samsung telefonima isključite Podešavanja → Bezbednost i privatnost → Automatsko blokiranje.</li>
+    <li>Otvorite APK fajl i dozvolite instalaciju iz tog izvora kad telefon pita.</li>
+    <li>Posle instalacije možete ponovo da uključite Automatsko blokiranje.</li>
+  </ol>
+</main>
+<script>
+(function () {
+  function velicina(b) { return b ? (b / 1048576).toFixed(0) + " MB" : ""; }
+  function datum(s) { return s ? s.slice(0, 10).split("-").reverse().join(".") + "." : ""; }
+  function popuni(id, putanja) {
+    var kartica = document.getElementById(id);
+    fetch(putanja, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) {
+        var m = JSON.parse(t);
+        if (!m.url) throw new Error("bez adrese");
+        kartica.querySelector("[data-meta]").textContent =
+          "Verzija " + m.verzija + " · " + datum(m.objavljeno) + (m.velicina ? " · " + velicina(m.velicina) : "");
+        kartica.querySelector("[data-beleske]").textContent = m.beleske || "";
+        var d = kartica.querySelector("[data-dugme]");
+        d.href = m.url_instalacije || m.url; d.removeAttribute("aria-disabled");
+      })
+      .catch(function () {
+        kartica.querySelector("[data-meta]").textContent = "Trenutno nije dostupno";
+      });
+  }
+  popuni("windows", "azuriranja/bshms/windows/manifest");
+  popuni("android", "azuriranja/bshms/android/manifest");
+})();
+</script>
+</body>
+</html>
