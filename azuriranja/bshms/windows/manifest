@@ -1,14 +1,14 @@
 {
   "aplikacija": "bshms",
   "platforma": "windows",
-  "verzija": "0.1.37",
-  "build": 37,
-  "fajl": "BSHMS-windows-0.1.37.zip",
-  "velicina": 14135102,
-  "sha256": "6dadc69122fb5395d06cf7b61c8dfda8cad1c543eb59b76e6090ea816116cfc0",
-  "objavljeno": "2026-12-05T15:05:08",
+  "verzija": "0.1.48",
+  "build": 48,
+  "fajl": "BSHMS-windows-0.1.48.zip",
+  "velicina": 14215541,
+  "sha256": "b416df4a28f31022dcde6060f7c01a89fcae86333fd1ad0701d8360580a7874f",
+  "objavljeno": "2026-12-05T16:59:24",
   "beleske": "",
-  "potpis": "zXW6Jh1czbKSSWOWhcCVbgasEXaIkr1y3usUHJO5sMf5t3fa7KomML4wM+tZ5Nj9scK9F0MAc/IBBCt+Anh8DA==",
-  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-windows-0.1.37.zip",
-  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.37/BSHMS-instalacija-windows-0.1.37.zip"
+  "potpis": "7Hhpw9dR6LeIU9nbDq+yABp1WrmGCjfQqXzXeCW1hbhJ6z6xDSf+AB+Fipq2qX1zr2omfWuwYRkR2Rsk+m05Ag==",
+  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.48/BSHMS-windows-0.1.48.zip",
+  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.48/BSHMS-instalacija-windows-0.1.48.zip"
 }
