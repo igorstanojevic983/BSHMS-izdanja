@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hrana i piće u sobu</title>
+<link rel="icon" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<meta name="theme-color" content="#1b4f9c">
+<style>
+:root{--pl:#1b4f9c;--pl2:#0f2f63;--ak:#e8a317;--bg:#f3f6fb;--tx:#14213d;--sv:#fff;--sl:#6b7a99;--gr:#c62828;--ok:#1f8a4c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{background:linear-gradient(160deg,var(--pl),var(--pl2));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header img{width:40px;height:40px;border-radius:10px}header h1{font-size:18px;margin:0}header small{opacity:.8;display:block}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:var(--sv);position:sticky;top:68px;z-index:4;box-shadow:0 1px 4px #0001}
+nav button{white-space:nowrap;border:1px solid #d5dcea;background:#fff;border-radius:20px;padding:7px 14px;font:inherit;color:var(--tx)}
+nav button.on{background:var(--pl);color:#fff;border-color:var(--pl)}
+main{padding:12px;max-width:640px;margin:auto}h2{font-size:15px;color:var(--sl);margin:18px 4px 8px;font-weight:600}
+.st{display:flex;gap:12px;background:var(--sv);border-radius:12px;padding:10px;margin-bottom:8px;align-items:center}
+.st img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#e6ebf5}.st .i{flex:1;min-width:0}.st b{display:block}.st span{color:var(--sl)}
+.kol{display:flex;align-items:center;gap:8px}.kol button{width:36px;height:36px;border-radius:50%;border:0;background:var(--pl);color:#fff;font-size:20px}
+.kol button.m{background:#d5dcea;color:var(--tx)}.kol i{min-width:18px;text-align:center;font-style:normal}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--sv);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0002;display:flex;gap:12px;align-items:center}
+.bar button{flex:1;border:0;border-radius:12px;padding:13px;background:var(--ak);color:#1d1400;font:600 16px system-ui}
+.bar button:disabled{background:#d5dcea;color:#8793ad}.bar div{font-weight:600}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,460px)}dialog::backdrop{background:#0008}
+dialog input,dialog textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfd7e6;border-radius:8px;margin:6px 0}
+dialog .r{display:flex;justify-content:space-between;padding:4px 0}.msg{padding:12px;border-radius:10px;margin:10px 0}.ok{background:#e4f5ea;color:var(--ok)}.er{background:#fdeaea;color:var(--gr)}
+.pp{display:flex;gap:8px;margin-top:10px}.pp button{flex:1;padding:11px;border-radius:10px;border:0;font:inherit;background:#e6ebf5}.pp button.g{background:var(--pl);color:#fff}
+.demo{background:#fff4d6;color:#6b4b00;text-align:center;padding:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Probni režim: porudžbine se ne šalju.</div>
+<header><img src="logo.svg" alt=""><div><h1>Hrana i piće u sobu</h1><small id="soba"></small></div></header>
+<nav id="nav"></nav>
+<main id="lista"><p>Učitavanje…</p></main>
+<div class="bar"><div id="uk">0 din</div><button id="posalji" disabled>Pregled porudžbine</button></div>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Vaša porudžbina</h3>
+  <div id="rez"></div>
+  <label>Broj sobe <input id="in-soba" inputmode="numeric" maxlength="3" placeholder="npr. 101"></label>
+  <label>Napomena (nije obavezno) <textarea id="in-nap" rows="2" maxlength="300"></textarea></label>
+  <div id="por"></div>
+  <div class="pp"><button id="otk">Nazad</button><button id="potv" class="g">Naruči</button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+const C = window.BSHMS||{}, DEMO = !C.url||!C.anon;
+const DEMO_MENI=[
+ [1062,"Coca-Cola 0,25",250,12,"SOKOVI"],[1063,"Negazirani sok 0,25",220,12,"SOKOVI"],[1726,"Aqua Viva 0,75",200,13,"VODE"],[1746,"Aqua Viva 1l",120,13,"VODE"],
+ [1098,"Espreso",200,18,"KAFA"],[1092,"Kafa",150,18,"KAFA"],[1734,"Moravska salata 200g",360,3,"HLADNA PREDJELA"],[809,"Bečka šnicla 300g",860,5,"GLAVNA JELA"]
+].map(a=>({sifra:a[0],naziv:a[1],cena:a[2],atribut:a[3],atribut_naziv:a[4],slika:null}));
+let meni=[],korpa={},filt=null;
+const $=id=>document.getElementById(id), din=n=>new Intl.NumberFormat('sr-RS').format(n)+' din';
+const q=new URLSearchParams(location.search); let soba=(q.get('s')||'').replace(/\D/g,'').slice(0,3);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function api(p,o={}){const r=await fetch(C.url+'/rest/v1/'+p,{...o,headers:{apikey:C.anon,Authorization:'Bearer '+C.anon,'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw new Error(await r.text());return r.status==204?null:r.json()}
+async function init(){
+  $('demo').hidden=!DEMO; $('soba').textContent=soba?('Soba '+soba):'Odaberite sobu pri naručivanju';
+  try{meni=DEMO?DEMO_MENI:await api('meni?select=*&order=redosled,naziv')}catch(e){$('lista').innerHTML='<p class="msg er">Meni trenutno nije dostupan. Pokušajte ponovo.</p>';return}
+  if(!meni.length){$('lista').innerHTML='<p>Meni je trenutno prazan.</p>';return}
+  crtaj();
+}
+function crtaj(){
+  const grupe=[...new Map(meni.map(m=>[m.atribut,m.atribut_naziv])).entries()];
+  $('nav').innerHTML=`<button class="${filt===null?'on':''}" data-a="">Sve</button>`+grupe.map(([a,n])=>`<button class="${filt===a?'on':''}" data-a="${a}">${esc(n)}</button>`).join('');
+  $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.a===''?null:+b.dataset.a;crtaj()};
+  let h='';for(const [a,n] of grupe){if(filt!==null&&filt!==a)continue;h+=`<h2>${esc(n)}</h2>`;
+    for(const m of meni.filter(x=>x.atribut===a)){h+=`<div class="st">${m.slika?`<img src="${esc(m.slika)}" alt="" loading="lazy">`:''}<div class="i"><b>${esc(m.naziv)}</b><span>${din(m.cena)}</span></div><div class="kol"><button class="m" data-s="${m.sifra}" data-d="-1" aria-label="Manje">−</button><i>${korpa[m.sifra]||0}</i><button data-s="${m.sifra}" data-d="1" aria-label="Više">+</button></div></div>`}}
+  $('lista').innerHTML=h;
+  $('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s;korpa[s]=Math.max(0,Math.min(20,(korpa[s]||0)+ +b.dataset.d));if(!korpa[s])delete korpa[s];crtaj()};
+  const st=Object.entries(korpa).map(([s,k])=>({m:meni.find(x=>x.sifra==s),k})),uk=st.reduce((a,x)=>a+x.m.cena*x.k,0);
+  $('uk').textContent=din(uk);$('posalji').disabled=!st.length;
+}
+$('posalji').onclick=()=>{
+  const st=Object.entries(korpa).map(([s,k])=>({m:meni.find(x=>x.sifra==s),k}));
+  $('rez').innerHTML=st.map(x=>`<div class="r"><span>${x.k} × ${esc(x.m.naziv)}</span><span>${din(x.m.cena*x.k)}</span></div>`).join('')+`<div class="r"><b>Ukupno</b><b>${$('uk').textContent}</b></div>`;
+  $('in-soba').value=soba;$('por').innerHTML='';$('potv').disabled=false;$('dlg').showModal();
+};
+$('otk').onclick=()=>$('dlg').close();
+$('potv').onclick=async()=>{
+  const s=$('in-soba').value.replace(/\D/g,'');
+  if(s.length!==3){$('por').innerHTML='<div class="msg er">Unesite broj sobe sa tri cifre.</div>';return}
+  const stavke=Object.entries(korpa).map(([sf,k])=>({sifra:+sf,kolicina:k}));
+  const id=crypto.randomUUID();$('potv').disabled=true;
+  try{
+    if(!DEMO)await api('porudzbine',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id,soba:s,stavke,napomena:$('in-nap').value.trim()||null})});
+    korpa={};crtaj();$('por').innerHTML='<div class="msg ok">Porudžbina je poslata. Hvala!</div>';$('potv').hidden=true;$('otk').textContent='Zatvori';
+    if(!DEMO)pratiStatus(id);
+  }catch(e){$('potv').disabled=false;$('por').innerHTML='<div class="msg er">Slanje nije uspelo. Proverite vezu i pokušajte ponovo.</div>'}
+};
+async function pratiStatus(id){
+  for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));
+    try{const r=await api('rpc/status_porudzbine',{method:'POST',body:JSON.stringify({p:id})});const s=r&&r[0]&&r[0].status;
+      const t={preuzeta:'Konobar je primio porudžbinu.',spremno:'Porudžbina je spremna i stiže u sobu.',greska:'Porudžbina nije prihvaćena. Pozovite recepciju.'}[s];
+      if(t)$('por').innerHTML=`<div class="msg ${s==='greska'?'er':'ok'}">${t}</div>`;
+      if(s==='spremno'||s==='greska')return}catch(e){}}
+}
+init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
