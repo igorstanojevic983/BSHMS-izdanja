@@ -1,14 +1,14 @@
 {
   "aplikacija": "bshms",
   "platforma": "android",
-  "verzija": "0.1.76",
-  "build": 76,
-  "fajl": "BSHMS-android-0.1.76.apk",
-  "velicina": 98448949,
-  "sha256": "28c51f410bae3e2171a2faa0b74fe432ee198f31f50cbbff2b05ecd94758c252",
-  "objavljeno": "2026-12-06T09:58:47",
+  "verzija": "0.1.53",
+  "build": 53,
+  "fajl": "BSHMS-android-0.1.53.apk",
+  "velicina": 97408026,
+  "sha256": "f679aa337485253fa7b38c8b494157af879e8d411db1b622e7cc5e7778d30160",
+  "objavljeno": "2026-12-05T18:25:32",
   "beleske": "",
-  "potpis": "k+p/x6GxXZgNFHIbOk+yDiAC1rHWqRbN+nXhmSDz/3DXktcxZG5kP+yaM1znHI0zKh+hnGGmjfDMKZXeXzG7Aw==",
-  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.76/BSHMS-android-0.1.76.apk",
-  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.76/BSHMS-android-0.1.76.zip"
+  "potpis": "w5sLd1JTMZMOfGHoltTvgdMxugibY2jscKyysIRTpGsZ5fwbIJRx9vkHasQ5xTDtRC8vg7sewiJmx8xVlIGwCA==",
+  "url": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.53/BSHMS-android-0.1.53.apk",
+  "url_instalacije": "https://github.com/igorstanojevic983/BSHMS-izdanja/releases/download/v0.1.53/BSHMS-android-0.1.53.zip"
 }
